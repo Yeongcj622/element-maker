@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Element Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+    <span class="header-decoration" aria-hidden="true">&#127912;</span>
+    <div class="brand">
+        &nbsp;&nbsp;Element Maker
+        <span class="brand-tagline">Draw or compose a sticker, then export it as a high-res transparent PNG for GoodNotes.</span>
+    </div>
+</header>
+
+<div class="toolbar">
+    <div class="tool-group" id="toolGroup">
+        <button data-tool="pen" class="tool-btn active" title="Pen">&#9998; Pen</button>
+        <button data-tool="eraser" class="tool-btn" title="Eraser">&#129529; Eraser</button>
+        <button data-tool="line" class="tool-btn" title="Line">&#x2571; Line</button>
+        <button data-tool="rect" class="tool-btn" title="Rectangle">&#9633; Rect</button>
+        <button data-tool="ellipse" class="tool-btn" title="Ellipse">&#9711; Ellipse</button>
+        <button data-tool="arrow" class="tool-btn" title="Arrow">&#8594; Arrow</button>
+        <button data-tool="text" class="tool-btn" title="Text">A Text</button>
+    </div>
+
+    <div class="toolbar-sep"></div>
+
+    <label class="control" title="Stroke / text color">
+        Color
+        <input type="color" id="strokeColor" value="#1a1a1a">
+    </label>
+
+    <label class="control" title="Fill color for shapes">
+        Fill
+        <input type="color" id="fillColor" value="#fdafcb">
+    </label>
+
+    <label class="control checkbox" title="Fill shapes with the fill color">
+        <input type="checkbox" id="fillEnabled">
+        Fill shapes
+    </label>
+
+    <label class="control" title="Stroke width">
+        Width
+        <input type="range" id="lineWidth" min="1" max="40" value="4">
+        <span id="lineWidthValue">4</span>
+    </label>
+
+    <label class="control" title="Text size">
+        Font size
+        <input type="range" id="fontSize" min="10" max="120" value="32">
+        <span id="fontSizeValue">32</span>
+    </label>
+
+    <div class="toolbar-sep"></div>
+
+    <button id="undoBtn" class="tool-btn" title="Undo">&#8634; Undo</button>
+    <button id="redoBtn" class="tool-btn" title="Redo">&#8635; Redo</button>
+    <button id="clearBtn" class="tool-btn" title="Clear canvas">Clear</button>
+
+    <div class="toolbar-sep"></div>
+
+    <button id="downloadBtn" class="primary-btn" title="Export as transparent PNG">Download PNG</button>
+</div>
+
+<div class="canvas-wrap" id="canvasWrap">
+    <canvas id="canvas"></canvas>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

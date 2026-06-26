@@ -1,0 +1,198 @@
+:root {
+    --accent: #2454a0;
+    --pink-outline: #fdafcb;
+    --pink-dark: #6c2e44;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+    background-color: #f8f9fb;
+    background-image:
+        linear-gradient(to right, rgba(120, 120, 120, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 120, 120, 0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-attachment: fixed;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* ---------- Top app header ---------- */
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: color-mix(in srgb, #82a0a8 60%, white);
+    background-image:
+        radial-gradient(ellipse 90px 33px at 15% 12%, rgba(255, 255, 255, 0.5), transparent 70%),
+        radial-gradient(ellipse 60px 24px at 22% 18%, rgba(255, 255, 255, 0.5), transparent 70%),
+        radial-gradient(ellipse 105px 39px at 75% 8%, rgba(255, 255, 255, 0.45), transparent 70%),
+        radial-gradient(ellipse 68px 27px at 85% 15%, rgba(255, 255, 255, 0.45), transparent 70%),
+        radial-gradient(ellipse 75px 30px at 45% 5%, rgba(255, 255, 255, 0.4), transparent 70%);
+    background-repeat: no-repeat;
+    border-bottom: 4px solid color-mix(in srgb, #82a0a8 80%, black);
+    box-shadow: 0 2px 8px rgba(74, 46, 21, 0.25);
+    padding: 1.5rem 1.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.header-decoration {
+    position: absolute;
+    bottom: 0.3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 6rem;
+    line-height: 1;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.brand {
+    position: relative;
+    z-index: 1;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+}
+
+.brand-tagline {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Floating toolbar ---------- */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    margin: 0.75rem 1.5rem 0;
+    padding: 0.6rem 1.5rem;
+    position: sticky;
+    top: 97px;
+    z-index: 10;
+}
+
+.tool-group {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.tool-btn {
+    border: 1px solid var(--pink-outline);
+    background: #fff;
+    color: var(--pink-dark);
+    border-radius: 6px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tool-btn:hover {
+    background: #fdf2f6;
+}
+
+.tool-btn.active {
+    background: var(--pink-outline);
+    color: var(--pink-dark);
+    border-color: var(--pink-outline);
+}
+
+.toolbar-sep {
+    width: 1px;
+    height: 28px;
+    background: #ddd;
+    margin: 0 0.25rem;
+}
+
+.control {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.control input[type="color"] {
+    width: 28px;
+    height: 28px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+}
+
+.control input[type="range"] {
+    cursor: pointer;
+}
+
+.control.checkbox {
+    cursor: pointer;
+}
+
+.primary-btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--pink-outline);
+    background: var(--pink-outline);
+    color: var(--pink-dark);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-btn:hover { opacity: 0.9; }
+
+/* ---------- Canvas ---------- */
+
+.canvas-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+#canvas {
+    background-image:
+        linear-gradient(45deg, #e0e0e0 25%, transparent 25%),
+        linear-gradient(-45deg, #e0e0e0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e0e0e0 75%),
+        linear-gradient(-45deg, transparent 75%, #e0e0e0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #fafafa;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.18);
+    border-radius: 6px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.text-input-overlay {
+    position: absolute;
+    border: 1px dashed var(--accent);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2px 4px;
+    font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+    line-height: 1.2;
+    resize: none;
+    outline: none;
+    min-width: 40px;
+    min-height: 1.2em;
+}
